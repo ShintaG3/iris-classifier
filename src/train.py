@@ -14,12 +14,19 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 import matplotlib.pyplot as plt
 import seaborn as sns
+import joblib
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Decision Tree on Iris dataset")
     parser.add_argument("--test-size", type=float, default=0.2, help="Proportion for test split")
     parser.add_argument("--random-state", type=int, default=42, help="Random seed for reproducibility")
+    parser.add_argument(
+        "--model-path",
+        type=Path,
+        default=Path("outputs") / "decision_tree_model.pkl",
+        help="Path to save the trained model (.pkl)",
+    )
     args = parser.parse_args()
 
     iris = load_iris()
@@ -70,6 +77,12 @@ def main() -> None:
     plt.savefig(fig_path, dpi=300)
     plt.close()
     print(f"\nSaved confusion-matrix figure to: {fig_path}")
+
+    # Save trained model
+    model_path: Path = args.model_path
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, model_path)
+    print(f"Saved trained model to: {model_path}")
 
 
 if __name__ == "__main__":
