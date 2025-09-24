@@ -186,13 +186,6 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Model outputs and generated files
-outputs/
-*.pkl
-*.joblib
-*.h5
-*.hdf5
-*.model
 
 # Data files (if you want to ignore large datasets)
 # Uncomment if you don't want to track data files
